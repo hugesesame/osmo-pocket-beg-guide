@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OSMO Pocket 4 ビギナーズガイド</title>
+<style>
+  :root{
+    /* Colors */
+    --color-primary:#0066cc;
+    --color-primary-focus:#0071e3;
+    --color-primary-on-dark:#2997ff;
+    --color-canvas:#ffffff;
+    --color-canvas-parchment:#f5f5f7;
+    --color-surface-pearl:#fafafc;
+    --color-surface-tile-1:#272729;
+    --color-surface-tile-2:#2a2a2c;
+    --color-surface-tile-3:#252527;
+    --color-surface-black:#000000;
+    --color-surface-chip:rgba(210,210,215,0.64);
+    --color-ink:#1d1d1f;
+    --color-body:#1d1d1f;
+    --color-body-on-dark:#ffffff;
+    --color-body-muted:#cccccc;
+    --color-ink-muted-80:#333333;
+    --color-ink-muted-48:#7a7a7a;
+    --color-divider-soft:rgba(0,0,0,0.04);
+    --color-hairline:#e0e0e0;
+
+    --rounded-xs:5px;
+    --rounded-sm:8px;
+    --rounded-md:11px;
+    --rounded-lg:18px;
+    --rounded-pill:9999px;
+
+    --shadow-product:rgba(0,0,0,0.22) 3px 5px 30px 0;
+    --nav-h:52px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    color:var(--color-body);
+    background:var(--color-canvas);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:var(--color-primary);text-decoration:none;}
+
+  /* ===== Typography tokens ===== */
+  .t-hero-display{font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-0.01em;font-size:28px;}
+  @media (min-width:420px){ .t-hero-display{font-size:34px;} }
+  @media (min-width:736px){ .t-hero-display{font-size:40px;} }
+  @media (min-width:1069px){ .t-hero-display{font-size:56px;line-height:1.07;} }
+
+  .t-display-lg{font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-0.01em;}
+  @media (min-width:736px){ .t-display-lg{font-size:34px;} }
+  @media (min-width:1069px){ .t-display-lg{font-size:40px;line-height:1.10;} }
+
+  .t-lead{font-weight:400;font-size:18px;line-height:1.45;letter-spacing:0.01em;color:inherit;}
+  @media (min-width:736px){ .t-lead{font-size:22px;} }
+  @media (min-width:1069px){ .t-lead{font-size:28px;line-height:1.14;} }
+
+  .t-tagline{font-weight:600;font-size:18px;line-height:1.2;letter-spacing:0.01em;}
+  @media (min-width:736px){ .t-tagline{font-size:21px;} }
+
+  .t-body-strong{font-weight:600;font-size:17px;line-height:1.24;letter-spacing:-0.01em;}
+  .t-body{font-weight:400;font-size:17px;line-height:1.47;letter-spacing:-0.01em;}
+  .t-caption{font-weight:400;font-size:14px;line-height:1.43;letter-spacing:-0.01em;}
+  .t-caption-strong{font-weight:600;font-size:14px;line-height:1.29;letter-spacing:-0.01em;}
+  .t-fine-print{font-weight:400;font-size:12px;line-height:1.4;letter-spacing:-0.01em;color:var(--color-ink-muted-48);}
+  .t-nav-link{font-weight:400;font-size:12px;line-height:1;letter-spacing:0;}
+  .t-button{font-weight:400;font-size:17px;line-height:1;letter-spacing:0;}
+
+  /* ===== Layout ===== */
+  .section{padding-block:48px;}
+  @media (min-width:736px){ .section{padding-block:64px;} }
+  @media (min-width:1069px){ .section{padding-block:80px;} }
+
+  .container{max-width:680px;margin:0 auto;padding-inline:20px;}
+  @media (min-width:736px){ .container{padding-inline:32px;} }
+  @media (min-width:1069px){ .container{max-width:760px;} }
+
+  .container-wide{max-width:1100px;margin:0 auto;padding-inline:20px;}
+  @media (min-width:736px){ .container-wide{padding-inline:32px;} }
+
+  .tile-light{background:var(--color-canvas);color:var(--color-ink);}
+  .tile-parchment{background:var(--color-canvas-parchment);color:var(--color-ink);}
+  .tile-dark-1{background:var(--color-surface-tile-1);color:var(--color-body-on-dark);}
+  .tile-dark-2{background:var(--color-surface-tile-2);color:var(--color-body-on-dark);}
+  .tile-dark-3{background:var(--color-surface-tile-3);color:var(--color-body-on-dark);}
+
+  .tile-dark-1 a,.tile-dark-2 a,.tile-dark-3 a{color:var(--color-primary-on-dark);}
+  .tile-dark-1 .muted,.tile-dark-2 .muted,.tile-dark-3 .muted{color:var(--color-body-muted);}
+
+  .eyebrow{display:inline-block;color:var(--color-primary);font-weight:600;font-size:13px;letter-spacing:0.04em;margin-bottom:8px;}
+  .tile-dark-1 .eyebrow,.tile-dark-2 .eyebrow,.tile-dark-3 .eyebrow{color:var(--color-primary-on-dark);}
+
+  .stack{display:flex;flex-direction:column;gap:16px;}
+
+  /* ===== Icon frame (product-equivalent visual) ===== */
+  .icon-frame{
+    width:88px;height:88px;border-radius:var(--rounded-lg);
+    background:var(--color-canvas);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-product);
+    margin-bottom:24px;
+  }
+  .icon-frame svg{width:40px;height:40px;stroke:var(--color-primary);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .tile-dark-1 .icon-frame,.tile-dark-2 .icon-frame,.tile-dark-3 .icon-frame{background:var(--color-ink);}
+
+  /* ===== Buttons ===== */
+  .btn-primary{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--color-primary);color:#fff;
+    border:none;border-radius:var(--rounded-pill);
+    padding:11px 22px;font-family:inherit;cursor:pointer;
+  }
+  .btn-primary:active{transform:scale(0.95);}
+  .btn-primary:focus-visible{outline:2px solid var(--color-primary-focus);outline-offset:2px;}
+
+  .btn-secondary-pill{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:transparent;color:var(--color-primary);
+    border:1px solid var(--color-primary);border-radius:var(--rounded-pill);
+    padding:10px 21px;font-family:inherit;cursor:pointer;
+  }
+  .btn-secondary-pill:active{transform:scale(0.95);}
+  .tile-dark-1 .btn-secondary-pill,.tile-dark-2 .btn-secondary-pill,.tile-dark-3 .btn-secondary-pill{
+    color:var(--color-primary-on-dark);border-color:var(--color-primary-on-dark);
+  }
+
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* ===== Global Nav ===== */
+  .global-nav{
+    position:sticky;top:0;z-index:50;
+    height:var(--nav-h);
+    background:var(--color-surface-black);
+    display:flex;align-items:center;justify-content:space-between;
+    padding-inline:16px;
+  }
+  .global-nav .logo{color:#fff;font-weight:600;font-size:14px;letter-spacing:-0.01em;}
+  .hamburger-btn{
+    width:36px;height:36px;border-radius:var(--rounded-full,9999px);
+    background:transparent;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hamburger-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;}
+
+  .desktop-links{display:none;}
+  @media (min-width:1069px){
+    .hamburger-btn{display:none;}
+    .desktop-links{
+      display:flex;gap:18px;overflow-x:auto;white-space:nowrap;
+    }
+    .desktop-links a{color:var(--color-body-muted);}
+    .desktop-links a:hover{color:#fff;}
+  }
+
+  /* ===== TOC Drawer ===== */
+  .toc-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.4);
+    opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:60;
+  }
+  .toc-overlay.open{opacity:1;pointer-events:auto;}
+
+  .toc-drawer{
+    position:fixed;top:0;right:0;bottom:0;width:78%;max-width:320px;
+    background:var(--color-surface-black);color:#fff;
+    transform:translateX(100%);transition:transform .3s ease;
+    z-index:70;padding:20px;overflow-y:auto;
+  }
+  .toc-drawer.open{transform:translateX(0);}
+  .toc-drawer-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+  .toc-drawer-header .t-tagline{color:#fff;}
+  .close-btn{background:none;border:none;cursor:pointer;padding:6px;}
+  .close-btn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;}
+  .toc-list{list-style:none;margin:0;padding:0;}
+  .toc-list li + li{margin-top:2px;}
+  .toc-list a{
+    display:flex;gap:10px;align-items:baseline;color:#fff;
+    padding:12px 4px;border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .toc-list .num{color:var(--color-primary-on-dark);font-size:13px;font-weight:600;min-width:22px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:var(--color-surface-tile-1);color:#fff;
+    padding-block:64px;text-align:center;
+  }
+  @media (min-width:736px){ .hero{padding-block:96px;} }
+  .hero .badge-logo{
+    width:64px;height:64px;border-radius:var(--rounded-lg);
+    background:var(--color-ink);margin:0 auto 24px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-product);
+  }
+  .hero .badge-logo svg{width:32px;height:32px;stroke:var(--color-primary-on-dark);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .hero h1{margin:0 0 16px;}
+  .hero p{margin:0 auto 32px;max-width:520px;color:var(--color-body-muted);}
+  .hero .btn-row{justify-content:center;}
+
+  /* ===== Utility card grid ===== */
+  .card-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:32px;}
+  @media (min-width:736px){ .card-grid{grid-template-columns:1fr 1fr;} }
+  @media (min-width:1069px){ .card-grid.cols-4{grid-template-columns:repeat(4,1fr);} }
+  @media (min-width:1069px){ .card-grid.cols-3{grid-template-columns:repeat(3,1fr);} }
+
+  .card-utility{
+    background:var(--color-canvas);border:1px solid var(--color-hairline);
+    border-radius:var(--rounded-lg);padding:24px;
+  }
+  .card-utility .num-badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;border-radius:var(--rounded-full,9999px);
+    background:var(--color-primary);color:#fff;font-size:13px;font-weight:600;
+    margin-bottom:12px;
+  }
+  .card-utility h3{margin:0 0 8px;}
+  .card-utility p{margin:0;color:var(--color-ink-muted-80);}
+
+  /* ===== Tip callout ===== */
+  .tip-card{
+    margin-top:24px;background:var(--color-surface-pearl);
+    border:1px solid var(--color-divider-soft);border-radius:var(--rounded-md);
+    padding:18px 20px;
+  }
+  .tile-dark-1 .tip-card,.tile-dark-2 .tip-card,.tile-dark-3 .tip-card{
+    background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.1);
+  }
+  .tip-card .tip-label{color:var(--color-primary);font-weight:600;font-size:13px;margin-bottom:6px;display:block;}
+  .tile-dark-1 .tip-card .tip-label,.tile-dark-2 .tip-card .tip-label,.tile-dark-3 .tip-card .tip-label{color:var(--color-primary-on-dark);}
+  .tip-card p{margin:0;color:var(--color-ink-muted-80);}
+  .tile-dark-1 .tip-card p,.tile-dark-2 .tip-card p,.tile-dark-3 .tip-card p{color:var(--color-body-muted);}
+
+  /* ===== Body lists ===== */
+  .feature-list{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:18px;}
+  .feature-list li{padding-left:20px;position:relative;}
+  .feature-list li::before{
+    content:"";position:absolute;left:0;top:9px;
+    width:6px;height:6px;border-radius:50%;background:var(--color-primary);
+  }
+  .tile-dark-1 .feature-list li::before,.tile-dark-2 .feature-list li::before,.tile-dark-3 .feature-list li::before{background:var(--color-primary-on-dark);}
+  .feature-list strong{display:block;margin-bottom:4px;}
+
+  section[id]{scroll-margin-top:var(--nav-h);}
+
+  /* ===== Mode comparison table ===== */
+  .mode-table-wrap{overflow-x:auto;margin-top:28px;-webkit-overflow-scrolling:touch;}
+  table.mode-table{width:100%;border-collapse:collapse;min-width:600px;}
+  .mode-table th{
+    text-align:left;font-weight:600;font-size:13px;color:var(--color-ink-muted-48);
+    padding:10px 14px;border-bottom:1px solid var(--color-hairline);white-space:nowrap;
+  }
+  .mode-table td{
+    padding:14px;border-bottom:1px solid var(--color-hairline);
+    font-size:14px;line-height:1.55;vertical-align:top;color:var(--color-ink-muted-80);
+  }
+  .mode-table tr:last-child td{border-bottom:none;}
+  .mode-table td:first-child{font-weight:600;color:var(--color-ink);white-space:nowrap;}
+  .mode-table.compact{min-width:0;}
+  .mode-table.compact td:first-child{white-space:normal;width:42%;}
+
+  .tile-dark-1 .mode-table th,.tile-dark-2 .mode-table th,.tile-dark-3 .mode-table th{
+    color:rgba(255,255,255,0.5);border-bottom-color:rgba(255,255,255,0.16);
+  }
+  .tile-dark-1 .mode-table td,.tile-dark-2 .mode-table td,.tile-dark-3 .mode-table td{
+    color:var(--color-body-muted);border-bottom-color:rgba(255,255,255,0.16);
+  }
+  .tile-dark-1 .mode-table td:first-child,.tile-dark-2 .mode-table td:first-child,.tile-dark-3 .mode-table td:first-child{
+    color:#fff;
+  }
+
+  .button-group{margin-top:28px;}
+  .button-group h4{margin:0 0 4px;}
+
+  .note-box{
+    margin-top:16px;background:transparent;border-left:3px solid var(--color-ink-muted-48);
+    padding:10px 16px;
+  }
+  .note-box p{margin:0;color:var(--color-ink-muted-48);font-size:13px;line-height:1.6;}
+  .tile-dark-1 .note-box,.tile-dark-2 .note-box,.tile-dark-3 .note-box{border-left-color:var(--color-body-muted);}
+  .tile-dark-1 .note-box p,.tile-dark-2 .note-box p,.tile-dark-3 .note-box p{color:var(--color-body-muted);}
+
+  /* ===== Footer ===== */
+  .footer{background:var(--color-canvas-parchment);color:var(--color-ink-muted-80);padding-block:48px;}
+  .footer-grid{display:grid;grid-template-columns:1fr;gap:32px;}
+  @media (min-width:736px){ .footer-grid{grid-template-columns:1.2fr 1fr;} }
+  .footer-links{list-style:none;margin:0;padding:0;}
+  .footer-links li{line-height:2.2;}
+  .footer-links a{color:var(--color-ink-muted-80);}
+  .footer hr{border:none;border-top:1px solid var(--color-hairline);margin:32px 0 20px;}
+</style>
+</head>
+<body>
+
+<nav class="global-nav">
+  <span class="logo">OSMO Pocket 4 ガイド</span>
+  <div class="desktop-links">
+    <a href="#setup">セットアップ</a>
+    <a href="#controls">画面/ボタン</a>
+    <a href="#gimbal">ジンバルモード</a>
+    <a href="#modes">撮影モード</a>
+    <a href="#tracking">トラッキング</a>
+    <a href="#stabilization">手ブレ対策</a>
+    <a href="#exposure">露出/WB</a>
+    <a href="#quality">カラー</a>
+    <a href="#audio">音声</a>
+    <a href="#tips">シーン別Tips</a>
+    <a href="#transfer">データ管理</a>
+    <a href="#troubleshoot">トラブル対処</a>
+  </div>
+  <button class="hamburger-btn" id="tocOpenBtn" aria-label="目次を開く">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<div class="toc-overlay" id="tocOverlay"></div>
+<aside class="toc-drawer" id="tocDrawer">
+  <div class="toc-drawer-header">
+    <span class="t-tagline">目次</span>
+    <button class="close-btn" id="tocCloseBtn" aria-label="閉じる">
+      <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+  </div>
+  <ul class="toc-list">
+    <li><a href="#setup"><span class="num">01</span><span class="t-body">使い始める前に</span></a></li>
+    <li><a href="#controls"><span class="num">02</span><span class="t-body">画面操作とボタンを完全マスター</span></a></li>
+    <li><a href="#gimbal"><span class="num">03</span><span class="t-body">ジンバルモードを使い分ける</span></a></li>
+    <li><a href="#modes"><span class="num">04</span><span class="t-body">撮影モードを知る</span></a></li>
+    <li><a href="#tracking"><span class="num">05</span><span class="t-body">構図とトラッキング</span></a></li>
+    <li><a href="#stabilization"><span class="num">06</span><span class="t-body">手ブレを抑える操作のコツ</span></a></li>
+    <li><a href="#exposure"><span class="num">07</span><span class="t-body">露出とホワイトバランス</span></a></li>
+    <li><a href="#quality"><span class="num">08</span><span class="t-body">カラーグレーディング</span></a></li>
+    <li><a href="#audio"><span class="num">09</span><span class="t-body">音声を極める</span></a></li>
+    <li><a href="#tips"><span class="num">10</span><span class="t-body">シーン別Tips</span></a></li>
+    <li><a href="#transfer"><span class="num">11</span><span class="t-body">データ管理とストレージ</span></a></li>
+    <li><a href="#troubleshoot"><span class="num">12</span><span class="t-body">トラブル対処</span></a></li>
+  </ul>
+</aside>
+
+<header class="hero">
+  <div class="container">
+    <div class="badge-logo">
+      <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="9" r="2.6"/></svg>
+    </div>
+    <h1 class="t-hero-display">OSMO Pocket 4<br>ビギナーズガイド</h1>
+    <p class="t-lead">基本操作から一歩進んだ撮影テクニックまで。動画機能にしぼって、迷わず使いこなせるようになるための実践ガイドです。</p>
+    <div class="btn-row">
+      <a href="#setup" class="btn-primary t-button">はじめる</a>
+      <a href="#" class="btn-secondary-pill t-button" id="heroTocBtn">目次を見る</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 01 セットアップ -->
+  <section id="setup" class="tile-parchment section">
+    <div class="container-wide">
+      <span class="eyebrow">CHAPTER 01</span>
+      <h2 class="t-display-lg">使い始める前に</h2>
+      <p class="t-lead" style="margin-top:12px;max-width:560px;">撮影を始める前に、これだけは済ませておきたい4つの準備です。</p>
+
+      <div class="card-grid cols-4">
+        <div class="card-utility">
+          <span class="num-badge">1</span>
+          <h3 class="t-body-strong">充電する</h3>
+          <p class="t-caption">USB-Cケーブルでフル充電してから外出しましょう。撮影中の電池切れは構図を考える余裕を奪います。</p>
+        </div>
+        <div class="card-utility">
+          <span class="num-badge">2</span>
+          <h3 class="t-body-strong">microSDカードを挿入</h3>
+          <p class="t-caption">最大1TBのmicroSDカードに対応。推奨速度クラスはU3 A2 V30以上です（本体にも107GBの内蔵ストレージあり）。</p>
+        </div>
+        <div class="card-utility">
+          <span class="num-badge">3</span>
+          <h3 class="t-body-strong">電源を入れる</h3>
+          <p class="t-caption">側面の電源ボタンを長押し。画面が起動したらタッチ操作が可能になります。</p>
+        </div>
+        <div class="card-utility">
+          <span class="num-badge">4</span>
+          <h3 class="t-body-strong">アプリと接続</h3>
+          <p class="t-caption">スマホの専用アプリを起動し、QRコードまたはWi-Fi/Bluetoothでペアリング。リモート操作や転送が可能に。</p>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">使い始める前に、アプリ経由でのファームウェア更新を確認しましょう。新機能の追加や動作の安定性向上が含まれていることが多いです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 画面操作とボタン -->
+  <section id="controls" class="tile-light section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 02</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg>
+      </div>
+      <h2 class="t-display-lg">画面操作とボタンを完全マスター</h2>
+      <p class="t-lead" style="margin-top:12px;">タッチスクリーンの4方向スワイプと、4系統の物理ボタン。仕組みを正確に覚えれば、メニューを探さなくても指が勝手に動くようになります。</p>
+
+      <h3 class="t-body-strong" style="margin-top:32px;">タッチスクリーンのジェスチャー</h3>
+      <p class="t-caption" style="margin-top:6px;color:var(--color-ink-muted-80);">基本の画面（ライブビュー）から、4方向のスワイプとタップ操作で各メニューにアクセスします。</p>
+
+      <div class="mode-table-wrap">
+        <table class="mode-table">
+          <thead>
+            <tr><th>操作</th><th>開く画面</th><th>できること</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>画面上端から下にスワイプ</td>
+              <td>コントロールセンター</td>
+              <td>ワイヤレスマイク、明るさ、ジェスチャーコントロール、各種設定、ジンバルモードなど16個のアイコンが並ぶ操作パネル。下から上にスワイプで閉じる。</td>
+            </tr>
+            <tr>
+              <td>画面下端から上にスワイプ</td>
+              <td>パラメーター設定</td>
+              <td>選択中の撮影モードごとの詳細設定（解像度・フレームレートなど）。上から下にスワイプで閉じる。</td>
+            </tr>
+            <tr>
+              <td>画面を左にスワイプ</td>
+              <td>画質・音声設定</td>
+              <td>Beautify、Glamour Effects、Film Toneなどの画作り設定。「PRO」をタップするとD-Log 10bitなどのプロ向けパラメータを調整可能。</td>
+            </tr>
+            <tr>
+              <td>画面を右にスワイプ</td>
+              <td>再生（プレイバック）</td>
+              <td>直前に撮影した写真・動画を表示。再生中に画面を長押しすると倍速再生。右端から左へスワイプでライブビューに戻る。</td>
+            </tr>
+            <tr>
+              <td>シングルタップ</td>
+              <td>—</td>
+              <td>タップした位置にフォーカスと露出を合わせる。</td>
+            </tr>
+            <tr>
+              <td>ダブルタップ</td>
+              <td>—</td>
+              <td>タップした被写体を選択してActiveTrack（自動追尾）を開始。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">覚え方は「上下＝設定系、左右＝画質と再生」。この対応さえ覚えれば、メニューを探さずに指が迷わなくなります。</p>
+      </div>
+
+      <h3 class="t-body-strong" style="margin-top:40px;">物理ボタンの操作一覧</h3>
+      <p class="t-caption" style="margin-top:6px;color:var(--color-ink-muted-80);">5Dジョイスティック、シャッター/録画ボタン、ズームボタン、カスタムボタンの4系統。押す回数や長押しで機能が切り替わります。</p>
+
+      <div class="button-group">
+        <h4 class="t-body-strong">5Dジョイスティック</h4>
+        <div class="mode-table-wrap">
+          <table class="mode-table compact">
+            <tbody>
+              <tr><td>左右に倒す</td><td>パン（左右）方向にジンバルを動かす。</td></tr>
+              <tr><td>上下に倒す</td><td>チルト（上下）またはズームを操作（切替可）。倒す量で速度が変化。「入力ロック」設定で速度を固定できる。</td></tr>
+              <tr><td>1回押す</td><td>1つ前のメニューに戻る／ActiveTrackを解除。</td></tr>
+              <tr><td>2回押す</td><td>ジンバルを正面にリセンター。</td></tr>
+              <tr><td>3回押す</td><td>カメラの前向き/後ろ向きを切り替え。</td></tr>
+              <tr><td>長押し</td><td>ジンバルをロック。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <h4 class="t-body-strong">シャッター/録画ボタン</h4>
+        <div class="mode-table-wrap">
+          <table class="mode-table compact">
+            <tbody>
+              <tr><td>電源OFF時に1回押す</td><td>電源ON。</td></tr>
+              <tr><td>撮影画面で1回押す</td><td>写真撮影、または動画の録画開始/停止。</td></tr>
+              <tr><td>長押し</td><td>電源OFF。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <p>※ 公式マニュアルを確認した限り、録画中に本ボタンを押すと直前のクリップが削除される、といった機能の記載は見当たりませんでした。録画中の役割は「停止」のみです。心当たりがある場合は別機種や別操作との記憶違いの可能性があります。</p>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <h4 class="t-body-strong">ズームボタン</h4>
+        <div class="mode-table-wrap">
+          <table class="mode-table compact">
+            <tbody>
+              <tr><td>1回押す</td><td>2倍ズームに切り替え。</td></tr>
+              <tr><td>2回押す</td><td>4倍ズームに切り替え（対応モードのみ）。</td></tr>
+              <tr><td>任意の倍率で1回押す</td><td>1倍ズームに戻る。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <h4 class="t-body-strong">カスタムボタン</h4>
+        <div class="mode-table-wrap">
+          <table class="mode-table compact">
+            <tbody>
+              <tr><td>長押し</td><td>割り当てる機能をカスタマイズできる。</td></tr>
+              <tr><td>1回押す（初期設定）</td><td>ジョイスティックの操作対象をチルト/ズームで切り替え。</td></tr>
+              <tr><td>2回押す（初期設定）</td><td>ジンバルをリセンター。</td></tr>
+              <tr><td>3回押す（初期設定）</td><td>ジンバルのロック/解除。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ジンバルモード -->
+  <section id="gimbal" class="tile-parchment section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 03</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><path d="M9 12a3 3 0 1 1 6 0"/><path d="M12 9V4"/><path d="M5 19c1.5-2 4-3 7-3s5.5 1 7 3"/></svg>
+      </div>
+      <h2 class="t-display-lg">ジンバルモードを使い分ける</h2>
+      <p class="t-lead" style="margin-top:12px;">同じシーンでもジンバルの追従の仕方を変えるだけで、映像の雰囲気がまったく変わります。コントロールセンター（画面上端から下にスワイプ）からアイコンをタップして切り替えます。</p>
+
+      <div class="mode-table-wrap">
+        <table class="mode-table">
+          <thead>
+            <tr><th>モード</th><th>ジンバルの動き</th><th>こんな時に使う</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Follow<br>（標準）</td>
+              <td>パン・チルトはハンドルの動きに追従。ロールは常に水平を維持。</td>
+              <td>Vlogやセルフィーなど、ほとんどのシーン向けの初期設定モード。</td>
+            </tr>
+            <tr>
+              <td>Tilt Locked<br>（チルトロック）</td>
+              <td>パンのみ追従し、チルト（上下）は固定。ロールは水平を維持。</td>
+              <td>押し引き（プッシュ・プル）ショットや、水平を保ったままの横移動ショットに最適。</td>
+            </tr>
+            <tr>
+              <td>FPV</td>
+              <td>パン・チルト・ロールすべてがハンドルの動きに自由に追従。電源ON/リセンター時はカメラが正面（水平）を向く。</td>
+              <td>創造的なショットや、没入感のある一人称視点の映像に。</td>
+            </tr>
+            <tr>
+              <td>FPV⊥</td>
+              <td>FPVと同じく自由に追従するが、電源ON/リセンター時はカメラがハンドルに対して垂直を向く。</td>
+              <td>縦持ちでのFPV撮影など、本体を縦に構えるシーンに。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">ジンバルを一時的に固定したい時は、5Dジョイスティックを長押し（またはカスタムボタンを3回押す＝初期設定）でロック/解除できます。撮影中に向きを変えたくない瞬間に便利です。</p>
+      </div>
+
+      <h3 class="t-body-strong" style="margin-top:40px;">スマートジンバルモード（上級者向け）</h3>
+      <p class="t-caption" style="margin-top:6px;color:var(--color-ink-muted-80);">動画モード中に切り替えられる、ジンバルの自動制御モード。狙った画づくりを自動化できます。</p>
+
+      <ul class="feature-list">
+        <li><strong>Spotlight Follow</strong>録画開始後、登録した被写体を優先して自動追尾。被写体を登録していない場合は、画面中央に近い被写体を自動で追従します。</li>
+        <li><strong>Dynamic Framing</strong>5Dジョイスティックで黄金比/三分割構図に基づいた位置を指定すると、被写体がその位置に来るように自動でフレーミングを保持します。</li>
+        <li><strong>SpinShot</strong>ジョイスティックを1回押す、または画面のアイコンをタップすると、カメラが90°または180°回転しながら撮影する演出的なカットになります。</li>
+      </ul>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">Spotlight Followを使う前にコントロールセンターから「被写体の登録」をしておくと、複数人がいるシーンでも狙った人を優先して追尾できます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 撮影モード -->
+  <section id="modes" class="tile-dark-1 section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 04</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      </div>
+      <h2 class="t-display-lg">用途で選ぶ撮影モード</h2>
+      <p class="t-lead" style="margin-top:12px;">シーンに合わせてモードを使い分けるだけで、仕上がりの印象は大きく変わります。</p>
+
+      <ul class="feature-list">
+        <li><strong>通常動画</strong>日常のVlogや記録撮影に最適な、標準的な動画記録モード。</li>
+        <li><strong>スローモーション</strong>高フレームレートで撮影し、再生時にゆっくり再生。スポーツやペットの動きを印象的に見せます。</li>
+        <li><strong>タイムラプス / モーションラプス</strong>長時間の変化を短くまとめる撮影方法。三脚固定なら「タイムラプス」、移動しながらなら「モーションラプス」を選びます。</li>
+        <li><strong>FPVモード</strong>ジンバルが本体の動きに合わせて自由に反応する、没入感のある映像。アクションシーンに向いています（詳しくは前章のジンバルモードを参照）。</li>
+        <li><strong>Webcamモード</strong>USB-Cでパソコンに接続し、画面で「Webcam」を選ぶと、本体をそのままWeb会議用の高品質カメラとして使えます。シャッターボタンを押せば録画も同時進行可能。発熱しやすいので、使用後は速やかに取り外しましょう。</li>
+      </ul>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">迷ったらまず「通常動画」+ Followモードで撮ってみましょう。一番失敗が少ない組み合わせです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 構図とトラッキング -->
+  <section id="tracking" class="tile-parchment section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 05</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <h2 class="t-display-lg">構図とトラッキング</h2>
+      <p class="t-lead" style="margin-top:12px;">被写体を自動で追いかける機能を使えば、撮影に集中できます。</p>
+
+      <ul class="feature-list">
+        <li><strong>ActiveTrackの始め方</strong>写真/動画モードで画面をダブルタップすると被写体を選択し、自動追尾（ActiveTrack）が始まります。解除は5Dジョイスティックを押すか、画面をタップ。</li>
+        <li><strong>ActiveTrackが使えないシーン</strong>パノラマ、タイムラプス、モーションラプス、SpinShot、またはFPVモードで本体を横向きに構えている場合は利用できません。</li>
+        <li><strong>三分割法を意識する</strong>被写体を画面中央からあえてずらすと、安定感のある画作りになります。</li>
+        <li><strong>水平を保つ</strong>画面に表示されるレベルゲージ（水平器）を活用しましょう。</li>
+        <li><strong>リードルームを残す</strong>被写体を画面中央ではなく三分割線上に配置し、進行方向側に余白を残すと自然な画になります。</li>
+        <li><strong>フォアグラウンドを活用</strong>手前に植物や柱などを配置して奥行きを出すと、立体感のある映像に仕上がります。</li>
+        <li><strong>目線の高さを変える</strong>ジンバルを下げて見上げる、持ち上げて見下ろすなど、カメラの高さを変えるだけで印象が大きく変わります。</li>
+      </ul>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">コントロールセンターで「ジェスチャーコントロール」を有効にすると、パー（手のひら）でActiveTrackのON/OFF、Vサインで撮影/録画の開始・停止ができます。カメラから2m以内、顔を隠さずにジェスチャーを行うのがコツです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 手ブレ補正 -->
+  <section id="stabilization" class="tile-dark-2 section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 06</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>
+      </div>
+      <h2 class="t-display-lg">手ブレを抑える操作のコツ</h2>
+      <p class="t-lead" style="margin-top:12px;">3軸ジンバルがあっても、構え方や設定次第で映像の滑らかさは大きく変わります。</p>
+
+      <ul class="feature-list">
+        <li><strong>ジンバルモードを使い分ける</strong>細かな揺れを抑えたいならFollow、左右移動だけ滑らかにしたいならTilt Locked。前々章の使い分け表を参照しましょう。</li>
+        <li><strong>歩き方を意識する</strong>膝を軽く曲げて重心を低くし、忍び足のように歩くと上下方向の揺れが大きく減ります。</li>
+        <li><strong>追従速度を調整する</strong>コントロールセンターの「Rotational Speed（追従速度）」で、ジンバルがハンドルの動きに反応する速さを変更できます。動きの少ないシーンは遅めに設定すると、より滑らかな映像になります。</li>
+        <li><strong>入力ロックでズームのブレを防ぐ</strong>5Dジョイスティックは倒す量で速度が変わる仕様のため、わずかな手の震えでもズーム/チルト速度がぶれることがあります。「Input Lock（入力ロック）」を有効にすると速度が固定され、安定したズーム送りができます。</li>
+      </ul>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">付属の1/4ネジ付きハンドルやミニ三脚を併用すると、歩行時の上下動そのものを物理的に減らせるため、最も効果的な手ブレ対策になります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 露出とホワイトバランス -->
+  <section id="exposure" class="tile-light section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 07 ・ 上級ステップ</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.8" y2="6.8"/><line x1="17.2" y1="17.2" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.8" y2="17.2"/><line x1="17.2" y1="6.8" x2="19.1" y2="4.9"/></svg>
+      </div>
+      <h2 class="t-display-lg">露出とホワイトバランスを操る</h2>
+      <p class="t-lead" style="margin-top:12px;">ここからはワンランク上の設定。露出と色温度を手動で管理できるようになると、狙った通りの絵作りができるようになります。</p>
+
+      <ul class="feature-list">
+        <li><strong>自動露出(AE)からの卒業</strong>明るい場所と暗い場所が混在するシーンではAEが露出に迷いがち。重要なカットでは半手動（ISO・シャッタースピード固定）に切り替えましょう。</li>
+        <li><strong>シャッタースピードの基本（180度ルール）</strong>フレームレートの2倍の分母にシャッタースピードを合わせると自然なモーションブラーになります（例：30fpsなら1/60秒）。</li>
+        <li><strong>ISOはなるべく低く</strong>ISOを上げるほどノイズが増えます。暗い場面ではISOを上げる前に、NDフィルターや照明で明るさを補うのが理想です。</li>
+        <li><strong>EV（露出補正）で微調整</strong>完全マニュアルが難しい場面では、AE+EV補正のハイブリッド運用が現実的。逆光シーンではEVをプラス側に振りましょう。</li>
+        <li><strong>ホワイトバランスをケルビン値で固定</strong>オートのままだと同じ場面でも色味が揺れることがあります。固定光源下では色温度を数値で指定すると、カットをまたいでも色が安定します。</li>
+        <li><strong>ヒストグラム/ゼブラパターンを活用</strong>画面の明るさを数値・パターンで確認できる表示機能。白飛び・黒つぶれを撮影中にチェックする習慣をつけましょう。</li>
+      </ul>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">本番前に同じ条件でテスト撮影し、再生して明るさと色味を確認するワンクッションが、後悔しない映像への一番の近道です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 カラープロファイルとグレーディング -->
+  <section id="quality" class="tile-dark-3 section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 08 ・ 上級ステップ</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="1.8" fill="currentColor"/><circle cx="15" cy="12" r="1.8" fill="currentColor"/><circle cx="7" cy="18" r="1.8" fill="currentColor"/></svg>
+      </div>
+      <h2 class="t-display-lg">カラープロファイルとカラーグレーディング</h2>
+      <p class="t-lead" style="margin-top:12px;">仕上がりの質を一段引き上げるための、画質と色づくりの基礎知識です。</p>
+
+      <ul class="feature-list">
+        <li><strong>解像度</strong>高解像度ほど精細になりますがファイルサイズも増大します。SNS投稿が目的なら標準解像度で十分なことが多いです。</li>
+        <li><strong>フレームレート</strong>通常撮影は24〜30fps前後が映画的な印象に、スポーツなど動きの速いシーンは60fps以上にすると滑らかになります。</li>
+        <li><strong>カラープロファイル（D-Log 10bit）</strong>色情報を多く記録する撮影モード。編集での色調整の自由度が高い反面、撮って出しのままだと眠い色味になります。本機にはプレビュー中だけ色味を確認できる「Color Recovery」機能もあり、構図確認がしやすくなっています。</li>
+        <li><strong>標準プロファイル</strong>編集せずそのままSNS投稿したい場合は、標準プロファイルの方が手軽です。</li>
+        <li><strong>LUT（カラールックアップテーブル）を適用する</strong>D-Log 10bitで撮影した映像は、専用LUTを編集ソフトで当てることで狙った色味の土台が一気に整います。</li>
+        <li><strong>明るさを揃えてから色を作る</strong>複数カットをつなぐ場合は、LUT適用後にまず明るさ・コントラストを揃え、そのあとで色味（カラーグレーディング）を整えるとシーン間の統一感が出ます。</li>
+        <li><strong>プロキシ編集</strong>高解像度・高ビットレート素材は編集PCの負荷が高いため、軽量なプロキシファイルで編集してから本編集に書き出すと作業がスムーズです。</li>
+      </ul>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">編集に慣れないうちは標準プロファイル、編集ソフトに慣れてきたらカラープロファイル+LUTに挑戦すると無理なくステップアップできます。色を作り込む前に、まず露出を揃える順番を守りましょう。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 音声 -->
+  <section id="audio" class="tile-light section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 09 ・ 上級ステップ</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+      </div>
+      <h2 class="t-display-lg">音声を極める</h2>
+      <p class="t-lead" style="margin-top:12px;">映像のクオリティと同じくらい、音声の質も視聴体験を左右します。</p>
+
+      <ul class="feature-list">
+        <li><strong>内蔵マイク</strong>手軽に収録できますが、屋外では風切り音や環境ノイズを拾いやすいため、屋内や静かな環境向けです。</li>
+        <li><strong>ワイヤレスマイク連携</strong>コントロールセンターの「Wireless Microphone」から、DJI製ワイヤレスマイク送信機を最大2台まで同時接続できます。接続後は送信機側のボタンで録画を開始することも可能です。</li>
+        <li><strong>Audio Backup（音声バックアップ）</strong>ワイヤレスマイク使用中も、本体内蔵マイクで同時録音しておける機能。別ファイル（.aac）として保存するか、動画に別トラックとして埋め込むかを選べます（タイムラプス/Webcam/DisplayPort出力モードでは非対応）。</li>
+        <li><strong>風切り音対策</strong>屋外撮影ではウインドスクリーンの装着を検討しましょう。</li>
+        <li><strong>マニュアルゲイン調整</strong>自動ゲインは無音時にノイズを増幅してしまうことがあります。重要な収録では手動でゲインを設定し、ピークで音割れしない範囲に固定しましょう。</li>
+        <li><strong>同期用の目印を残す</strong>別撮りした音声や複数カメラ映像を後で合わせる場合は、撮影開始時に手を叩く「クラップ」など、編集で同期できる目印を必ず残しましょう。</li>
+      </ul>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">重要なセリフがあるシーンでは、本番前に必ず試し録りをして音量レベルを確認しましょう。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 シーン別Tips -->
+  <section id="tips" class="tile-parchment section">
+    <div class="container-wide">
+      <span class="eyebrow">CHAPTER 10</span>
+      <h2 class="t-display-lg">シーン別の撮影テクニック</h2>
+      <p class="t-lead" style="margin-top:12px;max-width:560px;">ここまでの知識を組み合わせて、具体的なシーンに応用してみましょう。</p>
+
+      <div class="card-grid cols-4">
+        <div class="card-utility">
+          <h3 class="t-body-strong">Vlog撮影</h3>
+          <p class="t-caption">セルフィー向けの構え + 自動追尾を組み合わせれば、両手が空いた状態でも安定したフレーミングを維持できます。縦撮りでSNS投稿を意識しましょう。</p>
+        </div>
+        <div class="card-utility">
+          <h3 class="t-body-strong">アクション/スポーツ</h3>
+          <p class="t-caption">スローモーション + 強めの手ブレ補正で躍動感を演出。マウントアクセサリでの固定撮影も検討しましょう。</p>
+        </div>
+        <div class="card-utility">
+          <h3 class="t-body-strong">低照度撮影</h3>
+          <p class="t-caption">暗い場所では手ブレが目立ちやすいため、なるべく明るい場所を選ぶか、三脚や手すりに固定すると安定します。</p>
+        </div>
+        <div class="card-utility">
+          <h3 class="t-body-strong">マルチカム/インタビュー</h3>
+          <p class="t-caption">2台体制ならワイド/アップで画角を分担し、開始時にクラップで同期点を作ると編集が楽に。本体をやや低めに構えると自然な目線になります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 データ管理 -->
+  <section id="transfer" class="tile-light section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 11</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><path d="M12 4v12"/><polyline points="7 11 12 16 17 11"/><line x1="5" y1="20" x2="19" y2="20"/></svg>
+      </div>
+      <h2 class="t-display-lg">データ管理とストレージ</h2>
+      <p class="t-lead" style="margin-top:12px;">本体ストレージとmicroSDカードの仕組み、そして撮った映像を取り出す3つの方法です。</p>
+
+      <ul class="feature-list">
+        <li><strong>内蔵ストレージ</strong>本体に107GBの内蔵ストレージを搭載。SDカードを忘れても、ある程度の撮影ならそのまま記録できます。</li>
+        <li><strong>microSDカード</strong>最大1TBまでのmicroSDカードに対応。推奨はU3 A2 V30以上の速度クラス（例：Lexar Silver Plus、Kingston CANVAS GO! Plusなど）。最大180Mbpsの高ビットレートで撮影する場合は特に重要です。</li>
+        <li><strong>空き容量の確認</strong>コントロールセンターを開いて左にスワイプすると、内蔵ストレージとSDカードそれぞれの空き容量を個別に確認できます。</li>
+        <li><strong>フォーマット</strong>同じ画面の「Storage」からフォーマットが可能。フォーマットすると全データが消えるため、事前のバックアップが必須です。</li>
+        <li><strong>録画中の抜き挿しは厳禁</strong>録画中にSDカードを抜くと、カードの破損やデータ損失につながります。</li>
+      </ul>
+
+      <h3 class="t-body-strong" style="margin-top:32px;">転送する3つの方法</h3>
+      <ul class="feature-list">
+        <li><strong>① アプリでスマホへ</strong>DJI Mimoアプリに接続し、アルバムから写真・動画をプレビューしてダウンロード。SNSへの直接シェアも可能です。</li>
+        <li><strong>② ケーブルでスマホへ</strong>付属ケーブルでスマホと接続し、端末のアルバム/ファイル管理アプリから転送します。</li>
+        <li><strong>③ USB-Cでパソコンへ</strong>パソコンに接続すると「Transfer File: USB」のポップアップが表示され、外部ドライブとしてファイルを取り込めます。転送中は本体での撮影はできません。</li>
+      </ul>
+
+      <div class="tip-card">
+        <span class="tip-label">ワンポイント</span>
+        <p class="t-body">パソコンへの転送が終わったら、OS側の「取り出し」操作を待ってからケーブルを抜きましょう。直後に抜くとデータ破損の原因になります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 トラブルシューティング -->
+  <section id="troubleshoot" class="tile-dark-1 section">
+    <div class="container">
+      <span class="eyebrow">CHAPTER 12</span>
+      <div class="icon-frame">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-3 3-2-2 3-3z"/></svg>
+      </div>
+      <h2 class="t-display-lg">よくあるトラブルと対処法</h2>
+      <p class="t-lead" style="margin-top:12px;">困ったときに、まず確認したいポイントをまとめました。</p>
+
+      <h3 class="t-body-strong" style="margin-top:8px;">ステータスLEDの見方</h3>
+      <p class="t-caption muted" style="margin-top:6px;">本体前面のLEDの点灯/点滅パターンで、今の状態をひと目で確認できます。</p>
+
+      <div class="mode-table-wrap">
+        <table class="mode-table compact">
+          <tbody>
+            <tr><td>緑色が常時点灯</td><td>撮影スタンバイ中。</td></tr>
+            <tr><td>緑色が一瞬消えてまた点灯</td><td>写真撮影中。</td></tr>
+            <tr><td>赤色がゆっくり点滅</td><td>動画を録画中。</td></tr>
+            <tr><td>赤色が3回素早く点滅</td><td>電源OFF中、またはバッテリー残量低下による自動終了。</td></tr>
+            <tr><td>赤と緑が交互に点滅</td><td>ファームウェア更新中。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="t-body-strong" style="margin-top:32px;">よくあるトラブル</h3>
+      <ul class="feature-list">
+        <li><strong>電源が入らない</strong>バッテリー残量を確認し、しばらく充電してから再度起動してみましょう。</li>
+        <li><strong>ジンバルが固まって動かない</strong>本体を再起動し、ジンバル可動部に汚れやホコリが付着していないか確認しましょう。</li>
+        <li><strong>録画が途中で止まる</strong>SDカードの空き容量と書き込み速度を確認しましょう。低速なカードは推奨されません。</li>
+        <li><strong>アプリと接続できない</strong>スマホのWi-Fi/Bluetoothを一度OFF→ONにし、画面を上端から下にスワイプ→設定アイコンから「Wireless Connection」→「Reset Connection」で接続情報をリセットしてみましょう。</li>
+        <li><strong>お手入れ</strong>レンズは乾いた柔らかい布で優しく拭き、本体は直射日光や高温多湿を避けて保管しましょう。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div>
+        <h3 class="t-caption-strong" style="margin:0 0 12px;">OSMO Pocket 4 ビギナーズガイド</h3>
+        <p class="t-body" style="max-width:420px;color:var(--color-ink-muted-80);">動画機能にしぼって、基本操作から中級テクニックまでを一通り学べるガイドです。気になる章はもう一度見返して、撮影の引き出しを増やしていきましょう。</p>
+      </div>
+      <div>
+        <h3 class="t-caption-strong" style="margin:0 0 8px;">目次</h3>
+        <ul class="footer-links">
+          <li><a href="#setup">01 使い始める前に</a></li>
+          <li><a href="#controls">02 画面操作とボタンを完全マスター</a></li>
+          <li><a href="#gimbal">03 ジンバルモードを使い分ける</a></li>
+          <li><a href="#modes">04 撮影モードを知る</a></li>
+          <li><a href="#tracking">05 構図とトラッキング</a></li>
+          <li><a href="#stabilization">06 手ブレを抑える操作のコツ</a></li>
+          <li><a href="#exposure">07 露出とホワイトバランス</a></li>
+          <li><a href="#quality">08 カラーグレーディング</a></li>
+          <li><a href="#audio">09 音声を極める</a></li>
+          <li><a href="#tips">10 シーン別Tips</a></li>
+          <li><a href="#transfer">11 データ管理とストレージ</a></li>
+          <li><a href="#troubleshoot">12 トラブル対処</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr>
+    <p class="t-fine-print">本ガイドは学習用に作成した非公式コンテンツです。メニュー表示や仕様は実際の製品・ファームウェアのバージョンにより異なる場合があります。実機の操作は安全な環境で行ってください。</p>
+  </div>
+</footer>
+
+<script>
+  const tocDrawer = document.getElementById('tocDrawer');
+  const tocOverlay = document.getElementById('tocOverlay');
+  const openBtn = document.getElementById('tocOpenBtn');
+  const closeBtn = document.getElementById('tocCloseBtn');
+  const heroTocBtn = document.getElementById('heroTocBtn');
+
+  function openToc(e){
+    if(e) e.preventDefault();
+    tocDrawer.classList.add('open');
+    tocOverlay.classList.add('open');
+  }
+  function closeToc(){
+    tocDrawer.classList.remove('open');
+    tocOverlay.classList.remove('open');
+  }
+
+  openBtn.addEventListener('click', openToc);
+  heroTocBtn.addEventListener('click', openToc);
+  closeBtn.addEventListener('click', closeToc);
+  tocOverlay.addEventListener('click', closeToc);
+  tocDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeToc));
+</script>
+
+</body>
+</html>
